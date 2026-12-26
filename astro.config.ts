@@ -17,8 +17,11 @@ import {
 } from "./src/utils/rehypeInlineToc";
 import config from "./astro-paper.config";
 
+const site = new URL(process.env.SITE_URL || config.site.url);
+
 export default defineConfig({
-  site: config.site.url,
+  site: site.origin,
+  base: site.pathname,
   integrations: [
     mdx(),
     sitemap({

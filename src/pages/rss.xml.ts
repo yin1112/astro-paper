@@ -11,9 +11,12 @@ export async function GET() {
   return rss({
     title: config.site.title,
     description: config.site.description,
-    site: config.site.url,
+    site: new URL(import.meta.env.BASE_URL, import.meta.env.SITE),
     items: sortedPosts.map(({ data, id, filePath }) => ({
-      link: getPostUrl(id, filePath, config.site.lang),
+      link: new URL(
+        getPostUrl(id, filePath, config.site.lang),
+        import.meta.env.SITE
+      ).href,
       title: data.title,
       description: data.description,
       pubDate: new Date(data.modDatetime ?? data.pubDatetime),
